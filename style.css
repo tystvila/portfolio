@@ -170,13 +170,54 @@ a {
 
 }
 
+/* MOBILE PROJECT LAYOUT */
+
 @media (max-width: 700px) {
 
-    .about-row {
-        grid-template-columns: 1fr;
-        gap: 12px;
+    .project {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "image image"
+            "title counter"
+            "info info";
+
+        column-gap: 12px;
+        row-gap: 6px;
+        padding: 24px 4%;
     }
 
+    .project-image {
+        grid-area: image;
+        margin-bottom: 6px;
+    }
+
+    .project-counter {
+        grid-area: counter;
+        margin: 0;
+        text-align: right;
+        align-self: start;
+        white-space: nowrap;
+    }
+
+    .project-details {
+        display: contents;
+    }
+
+    .project-details h2 {
+        grid-area: title;
+    }
+
+    .project-details p {
+        grid-area: info;
+    }
+
+}
+
+@media (max-width: 700px) {
+    html {
+        font-size: 12px;
+    }
 }
 
 /*.project {
